@@ -1,0 +1,98 @@
+{
+	"info": {
+		"_postman_id": "a1f8f949-987b-45af-a04b-43ef0e735960",
+		"name": "Air Quality API",
+		"description": "Collection for testing the Air Quality API endpoints",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "4440028",
+		"_collection_link": "https://thexerk.postman.co/workspace/Amiral~30f7d474-5748-4b9d-a4d7-6bb85d271880/collection/4440028-a1f8f949-987b-45af-a04b-43ef0e735960?action=share&source=collection_link&creator=4440028"
+	},
+	"item": [
+		{
+			"name": "Get Air Quality",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/air-quality?latitude=48.856613&longitude=2.352222",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"air-quality"
+					],
+					"query": [
+						{
+							"key": "latitude",
+							"value": "48.856613",
+							"description": "Latitude coordinate"
+						},
+						{
+							"key": "longitude",
+							"value": "2.352222",
+							"description": "Longitude coordinate"
+						}
+					]
+				},
+				"description": "Get air quality data for specific coordinates (Paris in this example)"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Most Polluted Paris",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/air-quality/paris/most-polluted",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"air-quality",
+						"paris",
+						"most-polluted"
+					]
+				},
+				"description": "Get the datetime when Paris was most polluted based on historical data"
+			},
+			"response": [
+				{
+					"name": "Success Response",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/air-quality/paris/most-polluted",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"air-quality",
+								"paris",
+								"most-polluted"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "Text",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "{\n  \"datetime\": \"2024-01-15T14:22:33.127Z\",\n  \"aqius\": 87,\n  \"mainus\": \"p2\"\n}"
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3000"
+		}
+	]
+}
